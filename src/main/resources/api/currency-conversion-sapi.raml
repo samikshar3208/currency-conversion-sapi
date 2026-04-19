@@ -1,0 +1,54 @@
+#%RAML 1.0
+title: Currency Conversion System API
+version: v1
+baseUri: https://currency-exchange-api-v1-esulbe.5sc6y6-3.usae2.cloudhub.io
+protocols: [ HTTPS ]
+
+mediaType: application/json
+
+types:
+  ExchangeRatesResponse:
+    type: object
+    properties:
+      base: string
+      date: string
+      rates:
+        type: object
+        properties:
+          INR: number
+          AUD: number
+          EUR: number
+          CAD: number
+          GBP: number
+          JPY: number
+          CNY: number
+          RUB: number
+    example:
+      {
+        "base": "USD",
+        "date": "2025-09-04",
+        "rates": {
+          "INR": 88.0364612,
+          "AUD": 1.53355417,
+          "EUR": 0.858144434,
+          "CAD": 1.38185486,
+          "GBP": 0.74428,
+          "JPY": 148.337493,
+          "CNY": 7.14210212,
+          "RUB": 81.30244
+        }
+      }
+
+/exchange:
+  get:
+    description: Fetch all exchange rates based on a default base currency.
+    responses:
+      200:
+        body:
+          application/json:
+            type: ExchangeRatesResponse
+      500:
+        body:
+          application/json:
+            example:
+              { "error": "Internal Server Error" }

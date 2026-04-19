@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd 
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	
+	<flow name="currency-conversion-sapiFlow" doc:id="32ac4e94-272b-4365-b767-92afbb853a21" >
+<logger level="INFO" doc:name="startLogger" doc:id="380af6e5-83fa-45cd-ada5-84c2b3c1b0a5" message="Started Currency Conversion sapi flow"/>
+		<http:request method="GET" doc:name="currencyConversion-sapiCall" doc:id="4c283963-cbaa-47bb-b799-7abac8a550c7" config-ref="currencyConversionSapi-requestor" path="${${sapi.currencyConversion.path}"/>
+<ee:transform doc:name="sapiCall-response" doc:id="b21d3fea-b67f-45c3-ad8f-5860ea09fc77" >
+<ee:message >
+<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+payload]]></ee:set-payload>
+</ee:message>
+</ee:transform>
+		<logger level="INFO" doc:name="endLogger" doc:id="916741f9-7f0b-4aaf-a308-b578bcb8b3d5" message="Ended Currency Conversion sapi flow"/>
+
+</flow>
+	</mule>

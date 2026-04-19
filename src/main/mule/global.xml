@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:api-gateway="http://www.mulesoft.org/schema/mule/api-gateway"
+	xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
+	xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+http://www.mulesoft.org/schema/mule/api-gateway http://www.mulesoft.org/schema/mule/api-gateway/current/mule-api-gateway.xsd 
+http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd 
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd 
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
+	
+<!-- [STUDIO:"currency-conversion-sapiFlow"]<flow name="currency-conversion-sapiFlow" doc:id="6155874b-27af-4c8c-a119-bbb77b2d3188" >
+<http:listener doc:name="Listener" doc:id="5f5e3c6c-abf3-4b21-a6ae-0aeb9c4da178" path="/currency" config-ref="HTTP_Listener_config"/>
+<http:request method="GET" doc:name="Request" doc:id="35b4db15-31b4-49ff-84e7-c1f429d55ffa" url="https://currency-exchange-api-v1-esulbe.5sc6y6-3.usa-e2.cloudhub.io/exchange"/>
+<ee:transform doc:name="Transform Message" doc:id="3ba57ba5-6fd9-4765-9d72-eeaa44e56fb6" >
+<ee:message >
+<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+&#45;&#45;-
+payload&#93;&#93;></ee:set-payload>
+</ee:message>
+</ee:transform>
+</flow> [STUDIO] -->
+<apikit:config name="currency-conversion-sapi-config" api="currency-conversion-sapi.raml" outboundHeadersMapName="outboundHeaders" httpStatusVarName="httpStatus" />
+   <http:listener-config name="currencyConversionSapi-config"
+                      doc:name="HTTP Listener config"
+                      doc:id="8276fc1b-2967-45d1-b39e-5c8367d92df8">
+    <http:listener-connection host="${listener.currencyConversionSapi.host}"
+                              port="${listener.currencyConversionSapi.port}"
+                              connectionTimeout="${listener.currencyConversionSapi.connectionTimeout}"
+                              readTimeout="${listener.currencyConversionSapi.readTimeout}" connectionIdleTimeout="${listener.currencyConversionSapi.connectionTimeout}"/>
+</http:listener-config>
+	<http:request-config name="currencyConversionSapi-requestor" doc:name="HTTP Request configuration" doc:id="1c4f0470-7960-4958-a761-3d45131aed2d" responseTimeout="${sapi.currencyConversion.responseTimeout}" >
+		<http:request-connection host="${sapi.currencyConversion.host}" port="${sapi.currencyConversion.port}" connectionIdleTimeout="${sapi.currencyConversion.connectionTimeout}" />
+	</http:request-config>
+	<api-gateway:autodiscovery apiId="${apiId}" ignoreBasePath="true" doc:name="api-autodiscovery" doc:id="5f3eb3a8-9742-4779-bc6c-e631602d67d0" flowRef="currency-conversion-sapi-main" />
+	<configuration-properties doc:name="common-configuration-properties" doc:id="352812d2-55c8-4c66-afd9-dbe28899d9e8" file="config\config-common.yaml" />
+	<configuration-properties doc:name="env-configuration-properties" doc:id="8613d0e2-37a0-4e58-8fcd-4f8784505852" file="config\config-${mule-env}.yaml" />
+	
+	
+	</mule>
